@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Edit Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+<body>
+    <div class="container mt-5">
+        <h3 class="text-center">Form Edit Barang</h3>
+        <form action="/barang/edit/<%= barang._id %>" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="nama_barang" class="form-label">Nama Barang</label>
+                <input type="text" class="form-control" id="nama_barang" name="nama_barang" value="<%= barang.nama_barang %>">
+            </div>
+            <div class="mb-3">
+                <label for="harga_barang" class="form-label">Harga Barang</label>
+                <input type="number" class="form-control" id="harga_barang" name="harga_barang" value="<%= barang.harga_barang %>" placeholder="Masukkan harga barang">
+            </div>
+            <div class="mb-3">
+                <label for="foto" class="form-label">Gambar Barang</label><br>
+                <img src="/img/<%= barang.gambar_barang %>" alt="Foto Barang" width="150" class="mb-2">
+                <input type="file" class="form-control" id="foto" name="foto"><br>
+            </div>
+            <div class="mb-3">
+                <label for="keterangan" class="form-label">Keterangan Barang</label>
+                <textarea class="form-control" id="keterangan" name="keterangan_barang" rows="3" placeholder="<%= barang.keterangan_barang %>"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="stok" class="form-label">Stok Barang</label>
+                <input type="number" class="form-control" id="stok" name="stok_barang" placeholder="<%= barang.stok_barang %>">
+            </div>
+            <div class="mb-1">
+                <label for="status" class="form-label">Status Ketersediaan</label>
+                <select class="form-control" id="status" name="status_ketersediaan">
+                    <option value="" disabled selected><%= barang.status_ketersediaan %></option>
+                    <option value="Tersedia">Tersedia</option>
+                    <option value="Habis">Habis</option>
+                    <option value="Pre-Order">Pre-Order</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success form-control form-control-lg">Edit</button>
+        </form>
+    </div>
+</body>
+</html>

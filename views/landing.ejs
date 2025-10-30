@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickShirt - Sporty Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="/">
+                <img src="/img/polosanLogo.png" alt="PickShirt Logo" width="35" height="35" class="me-2">
+                PickShirt
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-white active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#produk">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#kontak">Kontak</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-light ms-3 fw-bold px-4 rounded-pill" href="auth/login">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero d-flex align-items-center text-center text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-md-start text-center">
+                    <h1 class="display-3 fw-bold mb-3">Sporty & Stylish</h1>
+                    <p class="lead mb-4">Tampil beda saat berolahraga dengan koleksi terbaru PickShirt.</p>
+                    <a href="#" class="btn btn-lg btn-light fw-bold px-5 rounded-pill shadow-sm"
+                        onclick="showShopNotice(event)">
+                        <i class="fas fa-shopping-cart me-2"></i> Belanja Sekarang
+                    </a>
+                    <!-- Container buat toast (posisi bawah kanan) -->
+                    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+                    <script>
+                        function showShopNotice(e) {
+                            e.preventDefault();
+
+                            // bikin toast dinamis
+                            const toastEl = document.createElement("div");
+                            toastEl.className = "toast align-items-center text-bg-success border-0";
+                            toastEl.role = "alert";
+                            toastEl.innerHTML = `
+                                <div class="d-flex">
+                                    <div class="toast-body">
+                                        🎉 Selamat Berbelanja! Anda akan diarahkan ke login...
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                                </div>
+                            `;
+                            // masukin ke container biar posisinya bener
+                            document.querySelector(".toast-container").appendChild(toastEl);
+
+                            const toast = new bootstrap.Toast(toastEl);
+                            toast.show();
+
+                            setTimeout(() => {
+                                window.location.href = "auth/login";
+                            }, 2000);
+                        }
+                    </script>
+                </div>
+                <div class="col-md-6 d-none d-md-block text-center">
+                    <img src="img/polosanLogo.png" class="img-fluid animate-float w-75" alt="PickShirt">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="py-5 text-center bg-gradient-light">
+        <div class="container">
+            <h2 class="fw-bold mb-5">Kenapa Pilih PickShirt?</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-card p-4 shadow-sm">
+                        <i class="fas fa-tshirt fa-2x mb-3 text-primary"></i>
+                        <p class="fw-semibold">Produk Berkualitas</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4 shadow-sm">
+                        <i class="fas fa-tags fa-2x mb-3 text-success"></i>
+                        <p class="fw-semibold">Harga Terjangkau</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4 shadow-sm">
+                        <i class="fas fa-shipping-fast fa-2x mb-3 text-danger"></i>
+                        <p class="fw-semibold">Pengiriman Cepat</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card p-4 shadow-sm">
+                        <i class="fas fa-shield-alt fa-2x mb-3 text-warning"></i>
+                        <p class="fw-semibold">Garansi Aman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Unggulan -->
+    <section id="produk" class="py-5 bg-light text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Produk Unggulan</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="/img/Gymball.webp" class="card-img-top" alt="Produk 1">
+                        <div class="card-body text-center">
+                            <h5>SPEEDS Gym Ball</h5>
+                            <p>Rp 64.200</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="/img/MatrasYoga.webp" class="card-img-top" alt="Produk 2">
+                        <div class="card-body text-center">
+                            <h5>SPEEDS Matras Yoga</h5>
+                            <p>Rp 72.600</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="/img/waisttwisting.jpg" class="card-img-top" alt="Produk 3">
+                        <div class="card-body text-center">
+                            <h5>SPEEDS Waist Twisting</h5>
+                            <p>Rp 48.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/auth/login" class="btn btn-outline-success mt-4" onclick="showLoginNotice(event)">
+                Lihat Semua Produk
+            </a>
+
+            <!-- Notifikasi (Bootstrap Toast) -->
+            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                <div id="loginToast" class="toast align-items-center text-bg-warning border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ⚠️ Silakan login terlebih dahulu untuk melihat semua produk.
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                            data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function showLoginNotice(e) {
+                    e.preventDefault(); // cegah langsung pindah halaman
+                    const toastEl = document.getElementById('loginToast');
+                    const toast = new bootstrap.Toast(toastEl);
+                    toast.show();
+
+                    // setelah 2 detik, baru redirect ke login
+                    setTimeout(() => {
+                        window.location.href = "/auth/login";
+                    }, 2000);
+                }
+            </script>
+    </section>
+
+
+    <!-- Tentang -->
+    <section id="about" class="py-5 text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Tentang PickShirt</h2>
+            <p class="px-md-5">PickShirt adalah toko perlengkapan olahraga yang menyediakan berbagai alat fitness dan
+                olahraga,
+                mulai dari dumbbell, resistance band, jump rope, hingga gymball.
+                Kami berkomitmen menghadirkan produk berkualitas dengan harga terjangkau untuk mendukung gaya hidup
+                sehat di rumah maupun gym.</p>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-5 bg-light text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Hubungi Kami</h2>
+            <p>
+                Email: support@pickshirt.com |
+                <a href="https://www.tiktok.com/@pickshiiirt?_t=ZS-8z6gxDLW12Y&_r=1" target="_blank"
+                    class="text-decoration-none">
+                    <i class="fab fa-tiktok"></i> TikTok 
+                </a> |
+                <a href="https://id.shp.ee/093l7hr?smtt=0.0.9" target="_blank"
+                    class="text-decoration-none">
+                    <i class="fab fa-tiktok"></i> Shopee
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-3 text-center text-white" style="background: linear-gradient(90deg, #6a0572, #a66bbe);">
+        <p>&copy; 2025 PickShirt. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
